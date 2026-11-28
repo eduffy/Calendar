@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>London &amp; Paris · December 2026</title>
+<style>
+@page { size:11in 8.5in; margin:0.32in; }
+:root { --pw:10.36in; --ph:7.83in; --fs:8.00pt; --gutter:0.42in; }
+
+:root { --ink:#1f2430; --muted:#6b7280; --line:#e3e6ec; --line2:#f1f3f6; --accent:#b45309; }
+* { box-sizing:border-box; }
+html, body { margin:0; padding:0; background:#e9ebef; color:var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+a { color:inherit; text-decoration:none; }
+a:hover { text-decoration:underline; }
+.page { width:var(--pw); height:var(--ph); margin:24px auto; background:#fff; padding:0;
+  display:flex; flex-direction:column; gap:6px; overflow:hidden; font-size:var(--fs);
+  box-shadow:0 2px 14px rgba(0,0,0,.15); outline:18px solid #fff; }
+header.top { display:flex; justify-content:space-between; align-items:flex-end;
+  border-bottom:2px solid var(--ink); padding-bottom:3px; }
+header.top h1 { font-size:1.9em; margin:0; line-height:1.1; letter-spacing:-.01em; }
+header.top .sub { color:var(--muted); font-size:1.1em; }
+header.top .meta { text-align:right; color:var(--muted); font-size:1em; line-height:1.35; }
+.band { flex:1 1 0; min-height:0; display:grid;
+  grid-template-columns: var(--gutter) repeat(var(--n), minmax(0,1fr));
+  grid-template-rows:auto auto minmax(0,1fr); }
+.dayhead { border-left:1px solid var(--line); padding:2px 4px 3px; line-height:1.2; }
+.dayhead .dn { font-weight:700; font-size:1.15em; }
+.dayhead .dd { color:var(--muted); font-weight:500; }
+.dayhead .tz { font-size:.92em; color:var(--muted); }
+.dayhead .again { color:var(--accent); font-weight:700; font-size:.9em; }
+.dayhead.tzchange .tz { color:var(--accent); font-weight:700; }
+.dayhead.empty, .allday.empty, .daycol.empty { background:#fafafa; }
+.allday { grid-column: 2 / -1; display:grid; grid-template-columns:repeat(var(--n), minmax(0,1fr));
+  grid-auto-rows:1.55em; gap:1px 0; border-top:1px solid var(--line); padding:1px 0; }
+.banner { margin:0 2px; padding:0 5px; border-radius:3px; white-space:nowrap; overflow:hidden;
+  text-overflow:ellipsis; background:var(--bg); border-left:3px solid var(--c); line-height:1.55em; }
+.banner.cl { border-top-left-radius:0; border-bottom-left-radius:0; border-left-style:dashed; }
+.banner.cr { border-top-right-radius:0; border-bottom-right-radius:0; }
+.banner .bt { font-weight:600; }
+.banner .bx { color:var(--muted); }
+.hours { position:relative; border-top:1px solid var(--line); }
+.hours span { position:absolute; right:4px; transform:translateY(-50%); color:var(--muted);
+  font-size:.88em; font-variant-numeric:tabular-nums; }
+.hours span:first-child { transform:none; }
+.daycol { position:relative; border-left:1px solid var(--line); border-top:1px solid var(--line); }
+.hl { position:absolute; left:0; right:0; border-top:1px solid var(--line); }
+.hl.half { border-top:1px dotted var(--line2); }
+.free { position:absolute; left:3px; right:3px; border:1px dashed #cfd5dd; border-radius:3px;
+  color:#8a93a1; font-size:.86em; display:flex; align-items:center; justify-content:center;
+  text-align:center; line-height:1.15; overflow:hidden; }
+.free b { font-weight:600; color:#6b7686; }
+.ev { position:absolute; border-radius:3px; background:var(--bg); border-left:3px solid var(--c);
+  padding:1px 3px 1px 4px; overflow:hidden; line-height:1.2; box-shadow:0 0 0 1px #fff; }
+.ev.cb { border-top-left-radius:0; border-top-right-radius:0; border-top:2px dashed var(--c); }
+.ev.ca { border-bottom-left-radius:0; border-bottom-right-radius:0; border-bottom:2px dashed var(--c); }
+.ev.cross { background-image:repeating-linear-gradient(135deg, transparent 0 6px, rgba(255,255,255,.55) 6px 9px); }
+.ev .t { font-weight:650; }
+.ev .tm { color:#3a4150; font-variant-numeric:tabular-nums; }
+.ev .tm .dur { color:var(--muted); }
+.ev .x { color:#3a4150; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ev.short { display:flex; gap:4px; white-space:nowrap; align-items:baseline; }
+.ev.short > * { overflow:hidden; text-overflow:ellipsis; }
+.ev.short .tm { flex:none; }
+.ev .icons a { margin-right:2px; }
+.tzmark { position:absolute; left:0; right:0; border-top:1.5px solid var(--accent); z-index:2; }
+.tzmark span { position:absolute; right:2px; top:-0.75em; background:#fff; color:var(--accent);
+  font-weight:700; font-size:.82em; padding:0 3px; border:1px solid var(--accent); border-radius:6px; line-height:1.3; }
+.hidden-chip { position:absolute; left:3px; right:3px; font-size:.82em; color:var(--muted);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+footer.bot { color:var(--muted); font-size:.85em; display:flex; justify-content:space-between; }
+.details { width:var(--pw); margin:0 auto 24px; background:#fff; padding:18px; font-size:10pt;
+  box-shadow:0 2px 14px rgba(0,0,0,.15); }
+.details h2 { font-size:12pt; margin:14px 0 4px; border-bottom:1px solid var(--line); }
+.details .de { margin:6px 0 10px; break-inside:avoid; }
+.details .de .h { font-weight:700; }
+.details .de .m { color:var(--muted); }
+.details .de .d { margin-top:2px; font-size:9pt; color:#374151; }
+@media print {
+  html, body { background:#fff; }
+  .page { margin:0; box-shadow:none; outline:none; }
+  .details { box-shadow:none; margin:0; padding:0; break-before:page; }
+}
+</style></head><body>
+<div class="page">
+<header class="top"><div><h1>London &amp; Paris · December 2026</h1><div class="sub">Thu Dec 3 – Tue Dec 8, 2026 · 6 days</div></div>
+<div class="meta">Times are local to each event’s time zone<br>
+<span style="color:var(--accent)">▬</span> time zone change · dashed edge = continues</div></header>
+
+<section class="band" style="--n:6">
+<div class="corner"></div>
+<div class="dayhead"><div><span class="dn">Thu</span> <span class="dd">Dec 3</span> <span class="dd">· Day 1</span></div><div class="tz">EST</div></div>
+<div class="dayhead tzchange"><div><span class="dn">Fri</span> <span class="dd">Dec 4</span> <span class="dd">· Day 2</span></div><div class="tz">EST → GMT</div></div>
+<div class="dayhead"><div><span class="dn">Sat</span> <span class="dd">Dec 5</span> <span class="dd">· Day 3</span></div><div class="tz">GMT</div></div>
+<div class="dayhead tzchange"><div><span class="dn">Sun</span> <span class="dd">Dec 6</span> <span class="dd">· Day 4</span></div><div class="tz">GMT → CET</div></div>
+<div class="dayhead"><div><span class="dn">Mon</span> <span class="dd">Dec 7</span> <span class="dd">· Day 5</span></div><div class="tz">CET</div></div>
+<div class="dayhead tzchange"><div><span class="dn">Tue</span> <span class="dd">Dec 8</span> <span class="dd">· Day 6</span></div><div class="tz">CET → EST</div></div>
+<div class="corner"></div>
+<div class="allday" style="grid-template-columns:repeat(6,minmax(0,1fr))"><div class="banner" style="grid-column:2/4;grid-row:1;--c:#8e24aa;--bg:#e8d3ee" title="The Hoxton, Holborn"><span class="bt">The Hoxton, Holborn</span><span class="bx"></span> <a class="bx" href="https://www.google.com/maps/search/?api=1&amp;query=199-206%20High%20Holborn%2C%20London%20WC1V%207BD">📍 199-206 High Holborn, London WC1V 7BD</a> <a href="https://drive.google.com/file/d/hoxton" title="Hotel confirmation.pdf">📎</a></div><div class="banner" style="grid-column:4/7;grid-row:1;--c:#8e24aa;--bg:#e8d3ee" title="Hôtel des Grands Boulevards 3pm → Tue 8 11am"><span class="bt">Hôtel des Grands Boulevards</span><span class="bx"> 3pm → Tue 8 11am</span> <a class="bx" href="https://www.google.com/maps/search/?api=1&amp;query=17%20Bd%20Poissonni%C3%A8re%2C%2075002%20Paris">📍 17 Bd Poissonnière, 75002 Paris</a></div></div>
+<div class="hours"><span style="top:0.000%">6a</span><span style="top:5.882%">7a</span><span style="top:11.765%">8a</span><span style="top:17.647%">9a</span><span style="top:23.529%">10a</span><span style="top:29.412%">11a</span><span style="top:35.294%">noon</span><span style="top:41.176%">1p</span><span style="top:47.059%">2p</span><span style="top:52.941%">3p</span><span style="top:58.824%">4p</span><span style="top:64.706%">5p</span><span style="top:70.588%">6p</span><span style="top:76.471%">7p</span><span style="top:82.353%">8p</span><span style="top:88.235%">9p</span><span style="top:94.118%">10p</span></div>
+<div class="daycol"><div class="hl half" style="top:2.941%"></div><div class="hl" style="top:5.882%"></div><div class="hl half" style="top:8.824%"></div><div class="hl" style="top:11.765%"></div><div class="hl half" style="top:14.706%"></div><div class="hl" style="top:17.647%"></div><div class="hl half" style="top:20.588%"></div><div class="hl" style="top:23.529%"></div><div class="hl half" style="top:26.471%"></div><div class="hl" style="top:29.412%"></div><div class="hl half" style="top:32.353%"></div><div class="hl" style="top:35.294%"></div><div class="hl half" style="top:38.235%"></div><div class="hl" style="top:41.176%"></div><div class="hl half" style="top:44.118%"></div><div class="hl" style="top:47.059%"></div><div class="hl half" style="top:50.000%"></div><div class="hl" style="top:52.941%"></div><div class="hl half" style="top:55.882%"></div><div class="hl" style="top:58.824%"></div><div class="hl half" style="top:61.765%"></div><div class="hl" style="top:64.706%"></div><div class="hl half" style="top:67.647%"></div><div class="hl" style="top:70.588%"></div><div class="hl half" style="top:73.529%"></div><div class="hl" style="top:76.471%"></div><div class="hl half" style="top:79.412%"></div><div class="hl" style="top:82.353%"></div><div class="hl half" style="top:85.294%"></div><div class="hl" style="top:88.235%"></div><div class="hl half" style="top:91.176%"></div><div class="hl" style="top:94.118%"></div><div class="hl half" style="top:97.059%"></div><div class="free" style="top:calc(0.000% + 2px);height:calc(35.294% - 4px)"><span><b>free 6h</b><br>6am–12pm</span></div><div class="free" style="top:calc(44.118% + 2px);height:calc(8.824% - 4px)"><span><b>free 1h 30m</b><br>1:30pm–3pm</span></div><div class="free" style="top:calc(58.824% + 2px);height:calc(14.706% - 4px)"><span><b>free 2h 30m</b><br>4pm–6:30pm</span></div><div class="ev" style="top:35.294%;height:calc(8.824% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#039be5;--bg:#c8e9f9" title="Lunch with Sam
+12pm–1:30pm
+Joe&#x27;s Pizza, 7 Carmine St, New York"><div class="t">Lunch with Sam</div><div class="tm">12pm–1:30pm</div><div class="x"><a href="https://www.google.com/maps/search/?api=1&amp;query=Joe%27s%20Pizza%2C%207%20Carmine%20St%2C%20New%20York">📍 Joe&#x27;s Pizza, 7 Carmine St, New York</a></div></div><div class="ev" style="top:52.941%;height:calc(5.882% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#616161;--bg:#dcdcdc" title="Car to JFK
+3pm–4pm
+JFK Terminal 7"><div class="t">Car to JFK</div><div class="tm">3pm–4pm</div><div class="x"><a href="https://www.google.com/maps/search/?api=1&amp;query=JFK%20Terminal%207">📍 JFK Terminal 7</a></div></div><div class="ev ca cross" style="top:73.529%;height:calc(26.471% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#3f51b5;--bg:#d5d9ef" title="BA 178 JFK → LHR
+6:30pm EST → 6:35am GMT (+1)
+John F. Kennedy International Airport
+Confirmation XJ4K2P
+Seats 32A/32B"><div class="t">BA 178 JFK → LHR</div><div class="tm">6:30pm EST → 6:35am GMT (+1) <span class="dur">· 7h 05m</span></div><div class="x"><a href="https://www.google.com/maps/search/?api=1&amp;query=John%20F.%20Kennedy%20International%20Airport">📍 John F. Kennedy International Airport</a></div><div class="x"><a href="https://drive.google.com/file/d/boardingpass">📎 Boarding pass.pdf</a></div></div></div>
+<div class="daycol"><div class="hl half" style="top:2.941%"></div><div class="hl" style="top:5.882%"></div><div class="hl half" style="top:8.824%"></div><div class="hl" style="top:11.765%"></div><div class="hl half" style="top:14.706%"></div><div class="hl" style="top:17.647%"></div><div class="hl half" style="top:20.588%"></div><div class="hl" style="top:23.529%"></div><div class="hl half" style="top:26.471%"></div><div class="hl" style="top:29.412%"></div><div class="hl half" style="top:32.353%"></div><div class="hl" style="top:35.294%"></div><div class="hl half" style="top:38.235%"></div><div class="hl" style="top:41.176%"></div><div class="hl half" style="top:44.118%"></div><div class="hl" style="top:47.059%"></div><div class="hl half" style="top:50.000%"></div><div class="hl" style="top:52.941%"></div><div class="hl half" style="top:55.882%"></div><div class="hl" style="top:58.824%"></div><div class="hl half" style="top:61.765%"></div><div class="hl" style="top:64.706%"></div><div class="hl half" style="top:67.647%"></div><div class="hl" style="top:70.588%"></div><div class="hl half" style="top:73.529%"></div><div class="hl" style="top:76.471%"></div><div class="hl half" style="top:79.412%"></div><div class="hl" style="top:82.353%"></div><div class="hl half" style="top:85.294%"></div><div class="hl" style="top:88.235%"></div><div class="hl half" style="top:91.176%"></div><div class="hl" style="top:94.118%"></div><div class="hl half" style="top:97.059%"></div><div class="free" style="top:calc(3.431% + 2px);height:calc(6.863% - 4px)"><span><b>free 1h 10m</b></span></div><div class="free" style="top:calc(14.706% + 2px);height:calc(8.824% - 4px)"><span><b>free 1h 30m</b><br>8:30am–10am</span></div><div class="free" style="top:calc(41.176% + 2px);height:calc(11.765% - 4px)"><span><b>free 2h</b><br>1pm–3pm</span></div><div class="free" style="top:calc(55.882% + 2px);height:calc(23.529% - 4px)"><span><b>free 4h</b><br>3:30pm–7:30pm</span></div><div class="free" style="top:calc(89.706% + 2px);height:calc(10.294% - 4px)"><span><b>free 1h 45m</b><br>9:15pm–11pm</span></div><div class="ev cb cross short" style="top:0.000%;height:calc(3.431% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#3f51b5;--bg:#d5d9ef" title="BA 178 JFK → LHR
+6:30pm EST → 6:35am GMT (+1)
+John F. Kennedy International Airport
+Confirmation XJ4K2P
+Seats 32A/32B"><span class="tm">…</span><span class="t">BA 178 JFK → LHR <span class='dur'>(cont.)</span></span><span class="icons"><a href="https://www.google.com/maps/search/?api=1&amp;query=John%20F.%20Kennedy%20International%20Airport" title="John F. Kennedy International Airport">📍</a><a href="https://drive.google.com/file/d/boardingpass" title="Boarding pass.pdf">📎</a></span></div><div class="tzmark" style="top:3.431%"><span>now GMT +5h</span></div><div class="ev short" style="top:10.294%;height:calc(4.412% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#33b679;--bg:#d2efe2" title="Heathrow Express
+7:45am–8:30am
+Heathrow Terminal 5"><span class="tm">7:45am</span><span class="t">Heathrow Express</span><span class="icons"><a href="https://www.google.com/maps/search/?api=1&amp;query=Heathrow%20Terminal%205" title="Heathrow Terminal 5">📍</a></span></div><div class="ev" style="top:23.529%;height:calc(17.647% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#039be5;--bg:#c8e9f9" title="British Museum
+10am–1pm
+Great Russell St, London WC1B 3DG"><div class="t">British Museum</div><div class="tm">10am–1pm</div><div class="x"><a href="https://www.google.com/maps/search/?api=1&amp;query=Great%20Russell%20St%2C%20London%20WC1B%203DG">📍 Great Russell St, London WC1B 3DG</a></div></div><div class="ev short" style="top:52.941%;height:calc(2.941% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#8e24aa;--bg:#e6cfec" title="Hotel check-in
+3pm–3:30pm
+199-206 High Holborn, London"><span class="tm">3pm</span><span class="t">Hotel check-in</span><span class="icons"><a href="https://www.google.com/maps/search/?api=1&amp;query=199-206%20High%20Holborn%2C%20London" title="199-206 High Holborn, London">📍</a></span></div><div class="ev" style="top:79.412%;height:calc(10.294% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#f4511e;--bg:#fdd9ce" title="Dinner at Dishoom
+7:30pm–9:15pm
+Dishoom Covent Garden, 12 Upper St Martin&#x27;s Ln, London"><div class="t">Dinner at Dishoom</div><div class="tm">7:30pm–9:15pm</div><div class="x"><a href="https://www.google.com/maps/search/?api=1&amp;query=Dishoom%20Covent%20Garden%2C%2012%20Upper%20St%20Martin%27s%20Ln%2C%20London">📍 Dishoom Covent Garden, 12 Upper St Martin&#x27;s Ln, London</a></div></div></div>
+<div class="daycol"><div class="hl half" style="top:2.941%"></div><div class="hl" style="top:5.882%"></div><div class="hl half" style="top:8.824%"></div><div class="hl" style="top:11.765%"></div><div class="hl half" style="top:14.706%"></div><div class="hl" style="top:17.647%"></div><div class="hl half" style="top:20.588%"></div><div class="hl" style="top:23.529%"></div><div class="hl half" style="top:26.471%"></div><div class="hl" style="top:29.412%"></div><div class="hl half" style="top:32.353%"></div><div class="hl" style="top:35.294%"></div><div class="hl half" style="top:38.235%"></div><div class="hl" style="top:41.176%"></div><div class="hl half" style="top:44.118%"></div><div class="hl" style="top:47.059%"></div><div class="hl half" style="top:50.000%"></div><div class="hl" style="top:52.941%"></div><div class="hl half" style="top:55.882%"></div><div class="hl" style="top:58.824%"></div><div class="hl half" style="top:61.765%"></div><div class="hl" style="top:64.706%"></div><div class="hl half" style="top:67.647%"></div><div class="hl" style="top:70.588%"></div><div class="hl half" style="top:73.529%"></div><div class="hl" style="top:76.471%"></div><div class="hl half" style="top:79.412%"></div><div class="hl" style="top:82.353%"></div><div class="hl half" style="top:85.294%"></div><div class="hl" style="top:88.235%"></div><div class="hl half" style="top:91.176%"></div><div class="hl" style="top:94.118%"></div><div class="hl half" style="top:97.059%"></div><div class="free" style="top:calc(0.000% + 2px);height:calc(20.588% - 4px)"><span><b>free 3h 30m</b><br>6am–9:30am</span></div><div class="free" style="top:calc(47.059% + 2px);height:calc(32.353% - 4px)"><span><b>free 5h 30m</b><br>2pm–7:30pm</span></div><div class="ev" style="top:20.588%;height:calc(14.706% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#039be5;--bg:#c8e9f9" title="Tower of London
+9:30am–12pm
+Tower of London"><div class="t">Tower of London</div><div class="tm">9:30am–12pm</div><div class="x"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tower%20of%20London">📍 Tower of London</a></div><div class="x"><a href="https://drive.google.com/file/d/tower">📎 Tower tickets.pdf</a></div></div><div class="ev" style="top:38.235%;height:calc(8.824% - 1px);left:calc(0.000% + 1px);width:calc(50.000% - 2px);--c:#f4511e;--bg:#fdd9ce" title="Borough Market lunch
+12:30pm–2pm
+Borough Market, London SE1 9AL"><div class="t">Borough Market lunch</div><div class="tm">12:30pm–2pm</div><div class="x"><a href="https://www.google.com/maps/search/?api=1&amp;query=Borough%20Market%2C%20London%20SE1%209AL">📍 Borough Market, London SE1 9AL</a></div></div><div class="ev short" style="top:41.176%;height:calc(2.941% - 1px);left:calc(50.000% + 1px);width:calc(50.000% - 2px);--c:#616161;--bg:#dcdcdc" title="Call with Mom
+1pm–1:30pm"><span class="tm">1pm</span><span class="t">Call with Mom</span></div><div class="ev" style="top:79.412%;height:calc(16.176% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#d50000;--bg:#f6c7c7" title="Hamilton — Victoria Palace Theatre
+7:30pm–10:15pm
+Victoria Palace Theatre, Victoria St, London"><div class="t">Hamilton — Victoria Palace Theatre</div><div class="tm">7:30pm–10:15pm</div><div class="x"><a href="https://www.google.com/maps/search/?api=1&amp;query=Victoria%20Palace%20Theatre%2C%20Victoria%20St%2C%20London">📍 Victoria Palace Theatre, Victoria St, London</a></div><div class="x"><a href="https://drive.google.com/file/d/hamilton">📎 Theatre tickets.pdf</a></div></div></div>
+<div class="daycol"><div class="hl half" style="top:2.941%"></div><div class="hl" style="top:5.882%"></div><div class="hl half" style="top:8.824%"></div><div class="hl" style="top:11.765%"></div><div class="hl half" style="top:14.706%"></div><div class="hl" style="top:17.647%"></div><div class="hl half" style="top:20.588%"></div><div class="hl" style="top:23.529%"></div><div class="hl half" style="top:26.471%"></div><div class="hl" style="top:29.412%"></div><div class="hl half" style="top:32.353%"></div><div class="hl" style="top:35.294%"></div><div class="hl half" style="top:38.235%"></div><div class="hl" style="top:41.176%"></div><div class="hl half" style="top:44.118%"></div><div class="hl" style="top:47.059%"></div><div class="hl half" style="top:50.000%"></div><div class="hl" style="top:52.941%"></div><div class="hl half" style="top:55.882%"></div><div class="hl" style="top:58.824%"></div><div class="hl half" style="top:61.765%"></div><div class="hl" style="top:64.706%"></div><div class="hl half" style="top:67.647%"></div><div class="hl" style="top:70.588%"></div><div class="hl half" style="top:73.529%"></div><div class="hl" style="top:76.471%"></div><div class="hl half" style="top:79.412%"></div><div class="hl" style="top:82.353%"></div><div class="hl half" style="top:85.294%"></div><div class="hl" style="top:88.235%"></div><div class="hl half" style="top:91.176%"></div><div class="hl" style="top:94.118%"></div><div class="hl half" style="top:97.059%"></div><div class="free" style="top:calc(0.000% + 2px);height:calc(17.745% - 4px)"><span><b>free 3h 01m</b><br>6am–9:01am</span></div><div class="free" style="top:calc(37.255% + 2px);height:calc(12.745% - 4px)"><span><b>free 2h 10m</b><br>12:20pm–2:30pm</span></div><div class="free" style="top:calc(67.647% + 2px);height:calc(14.706% - 4px)"><span><b>free 2h 30m</b><br>5:30pm–8pm</span></div><div class="free" style="top:calc(94.118% + 2px);height:calc(5.882% - 4px)"><span><b>free 1h</b></span></div><div class="ev cross" style="top:17.745%;height:calc(19.510% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#33b679;--bg:#d2efe2" title="Eurostar 9014 London → Paris
+9:01am GMT → 12:20pm CET
+St Pancras International, London"><div class="t">Eurostar 9014 London → Paris</div><div class="tm">9:01am GMT → 12:20pm CET <span class="dur">· 2h 19m</span></div><div class="x"><a href="https://www.google.com/maps/search/?api=1&amp;query=St%20Pancras%20International%2C%20London">📍 St Pancras International, London</a></div><div class="x"><a href="https://drive.google.com/file/d/eurostar">📎 Eurostar e-ticket.pdf</a></div></div><div class="tzmark" style="top:37.255%"><span>now CET +1h</span></div><div class="ev" style="top:50.000%;height:calc(17.647% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#039be5;--bg:#c8e9f9" title="Louvre (timed entry)
+2:30pm–5:30pm
+Musée du Louvre, Paris"><div class="t">Louvre (timed entry)</div><div class="tm">2:30pm–5:30pm</div><div class="x"><a href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e%20du%20Louvre%2C%20Paris">📍 Musée du Louvre, Paris</a></div><div class="x"><a href="https://drive.google.com/file/d/louvre">📎 Louvre tickets.pdf</a></div></div><div class="ev" style="top:82.353%;height:calc(11.765% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#f4511e;--bg:#fdd9ce" title="Dinner — Le Comptoir
+8pm–10pm
+9 Carrefour de l&#x27;Odéon, 75006 Paris"><div class="t">Dinner — Le Comptoir</div><div class="tm">8pm–10pm</div><div class="x"><a href="https://www.google.com/maps/search/?api=1&amp;query=9%20Carrefour%20de%20l%27Od%C3%A9on%2C%2075006%20Paris">📍 9 Carrefour de l&#x27;Odéon, 75006 Paris</a></div></div></div>
+<div class="daycol"><div class="hl half" style="top:2.941%"></div><div class="hl" style="top:5.882%"></div><div class="hl half" style="top:8.824%"></div><div class="hl" style="top:11.765%"></div><div class="hl half" style="top:14.706%"></div><div class="hl" style="top:17.647%"></div><div class="hl half" style="top:20.588%"></div><div class="hl" style="top:23.529%"></div><div class="hl half" style="top:26.471%"></div><div class="hl" style="top:29.412%"></div><div class="hl half" style="top:32.353%"></div><div class="hl" style="top:35.294%"></div><div class="hl half" style="top:38.235%"></div><div class="hl" style="top:41.176%"></div><div class="hl half" style="top:44.118%"></div><div class="hl" style="top:47.059%"></div><div class="hl half" style="top:50.000%"></div><div class="hl" style="top:52.941%"></div><div class="hl half" style="top:55.882%"></div><div class="hl" style="top:58.824%"></div><div class="hl half" style="top:61.765%"></div><div class="hl" style="top:64.706%"></div><div class="hl half" style="top:67.647%"></div><div class="hl" style="top:70.588%"></div><div class="hl half" style="top:73.529%"></div><div class="hl" style="top:76.471%"></div><div class="hl half" style="top:79.412%"></div><div class="hl" style="top:82.353%"></div><div class="hl half" style="top:85.294%"></div><div class="hl" style="top:88.235%"></div><div class="hl half" style="top:91.176%"></div><div class="hl" style="top:94.118%"></div><div class="hl half" style="top:97.059%"></div><div class="free" style="top:calc(0.000% + 2px);height:calc(20.588% - 4px)"><span><b>free 3h 30m</b><br>6am–9:30am</span></div><div class="free" style="top:calc(35.294% + 2px);height:calc(23.529% - 4px)"><span><b>free 4h</b><br>12pm–4pm</span></div><div class="free" style="top:calc(64.706% + 2px);height:calc(14.706% - 4px)"><span><b>free 2h 30m</b><br>5pm–7:30pm</span></div><div class="free" style="top:calc(91.176% + 2px);height:calc(8.824% - 4px)"><span><b>free 1h 30m</b><br>9:30pm–11pm</span></div><div class="ev" style="top:20.588%;height:calc(14.706% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#039be5;--bg:#c8e9f9" title="Musée d&#x27;Orsay
+9:30am–12pm
+Musée d&#x27;Orsay, Paris"><div class="t">Musée d&#x27;Orsay</div><div class="tm">9:30am–12pm</div><div class="x"><a href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e%20d%27Orsay%2C%20Paris">📍 Musée d&#x27;Orsay, Paris</a></div></div><div class="ev" style="top:58.824%;height:calc(5.882% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#039be5;--bg:#c8e9f9" title="Seine river cruise
+4pm–5pm
+Bateaux Mouches, Port de la Conférence, Paris"><div class="t">Seine river cruise</div><div class="tm">4pm–5pm</div><div class="x"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bateaux%20Mouches%2C%20Port%20de%20la%20Conf%C3%A9rence%2C%20Paris">📍 Bateaux Mouches, Port de la Conférence, Paris</a></div></div><div class="ev" style="top:79.412%;height:calc(11.765% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#f4511e;--bg:#fdd9ce" title="Bistrot Paul Bert
+7:30pm–9:30pm
+18 Rue Paul Bert, 75011 Paris"><div class="t">Bistrot Paul Bert</div><div class="tm">7:30pm–9:30pm</div><div class="x"><a href="https://www.google.com/maps/search/?api=1&amp;query=18%20Rue%20Paul%20Bert%2C%2075011%20Paris">📍 18 Rue Paul Bert, 75011 Paris</a></div></div></div>
+<div class="daycol"><div class="hl half" style="top:2.941%"></div><div class="hl" style="top:5.882%"></div><div class="hl half" style="top:8.824%"></div><div class="hl" style="top:11.765%"></div><div class="hl half" style="top:14.706%"></div><div class="hl" style="top:17.647%"></div><div class="hl half" style="top:20.588%"></div><div class="hl" style="top:23.529%"></div><div class="hl half" style="top:26.471%"></div><div class="hl" style="top:29.412%"></div><div class="hl half" style="top:32.353%"></div><div class="hl" style="top:35.294%"></div><div class="hl half" style="top:38.235%"></div><div class="hl" style="top:41.176%"></div><div class="hl half" style="top:44.118%"></div><div class="hl" style="top:47.059%"></div><div class="hl half" style="top:50.000%"></div><div class="hl" style="top:52.941%"></div><div class="hl half" style="top:55.882%"></div><div class="hl" style="top:58.824%"></div><div class="hl half" style="top:61.765%"></div><div class="hl" style="top:64.706%"></div><div class="hl half" style="top:67.647%"></div><div class="hl" style="top:70.588%"></div><div class="hl half" style="top:73.529%"></div><div class="hl" style="top:76.471%"></div><div class="hl half" style="top:79.412%"></div><div class="hl" style="top:82.353%"></div><div class="hl half" style="top:85.294%"></div><div class="hl" style="top:88.235%"></div><div class="hl half" style="top:91.176%"></div><div class="hl" style="top:94.118%"></div><div class="hl half" style="top:97.059%"></div><div class="free" style="top:calc(0.000% + 2px);height:calc(32.353% - 4px)"><span><b>free 5h 30m</b><br>6am–11:30am</span></div><div class="free" style="top:calc(38.235% + 2px);height:calc(19.608% - 4px)"><span><b>free 3h 20m</b><br>12:30pm–3:50pm</span></div><div class="free" style="top:calc(73.039% + 2px);height:calc(6.373% - 4px)"><span><b>free 1h 05m</b></span></div><div class="free" style="top:calc(85.294% + 2px);height:calc(14.706% - 4px)"><span><b>free 2h 30m</b><br>8:30pm–11pm</span></div><div class="ev" style="top:32.353%;height:calc(5.882% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#616161;--bg:#dcdcdc" title="Taxi to CDG
+11:30am–12:30pm"><div class="t">Taxi to CDG</div><div class="tm">11:30am–12:30pm</div></div><div class="ev cross" style="top:57.843%;height:calc(15.196% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#3f51b5;--bg:#d5d9ef" title="AF 006 CDG → JFK
+3:50pm CET → 6:25pm EST
+Paris Charles de Gaulle Airport, Terminal 2E"><div class="t">AF 006 CDG → JFK</div><div class="tm">3:50pm CET → 6:25pm EST <span class="dur">· 8h 35m</span></div><div class="x"><a href="https://www.google.com/maps/search/?api=1&amp;query=Paris%20Charles%20de%20Gaulle%20Airport%2C%20Terminal%202E">📍 Paris Charles de Gaulle Airport, Terminal 2E</a></div><div class="x"><a href="https://drive.google.com/file/d/af006">📎 Boarding pass.pdf</a></div></div><div class="tzmark" style="top:73.039%"><span>now EST −6h</span></div><div class="ev" style="top:79.412%;height:calc(5.882% - 1px);left:calc(0.000% + 1px);width:calc(100.000% - 2px);--c:#616161;--bg:#dcdcdc" title="Car home
+7:30pm–8:30pm"><div class="t">Car home</div><div class="tm">7:30pm–8:30pm</div></div></div>
+</section>
+<footer class="bot"><span>London &amp; Paris · December 2026</span><span>Generated Nov 28, 2026 13:49</span></footer></div>
+<section class="details">
+<h2>Thursday, December 3</h2>
+<div class="de"><div class="h">Lunch with Sam</div><div class="m">12pm–1:30pm · <a href="https://www.google.com/maps/search/?api=1&amp;query=Joe%27s%20Pizza%2C%207%20Carmine%20St%2C%20New%20York">📍 Joe&#x27;s Pizza, 7 Carmine St, New York</a></div></div>
+<div class="de"><div class="h">Car to JFK</div><div class="m">3pm–4pm · <a href="https://www.google.com/maps/search/?api=1&amp;query=JFK%20Terminal%207">📍 JFK Terminal 7</a></div></div>
+<div class="de"><div class="h">BA 178 JFK → LHR</div><div class="m">6:30pm EST → 6:35am GMT (+1) · 7h 05m · <a href="https://www.google.com/maps/search/?api=1&amp;query=John%20F.%20Kennedy%20International%20Airport">📍 John F. Kennedy International Airport</a> · <a href="https://drive.google.com/file/d/boardingpass">📎 Boarding pass.pdf</a></div><div class="d">Confirmation XJ4K2P<br>Seats 32A/32B</div></div>
+<h2>Friday, December 4</h2>
+<div class="de"><div class="h">The Hoxton, Holborn</div><div class="m">all day · <a href="https://www.google.com/maps/search/?api=1&amp;query=199-206%20High%20Holborn%2C%20London%20WC1V%207BD">📍 199-206 High Holborn, London WC1V 7BD</a> · <a href="https://drive.google.com/file/d/hoxton">📎 Hotel confirmation.pdf</a></div></div>
+<div class="de"><div class="h">Heathrow Express</div><div class="m">7:45am–8:30am · <a href="https://www.google.com/maps/search/?api=1&amp;query=Heathrow%20Terminal%205">📍 Heathrow Terminal 5</a></div></div>
+<div class="de"><div class="h">British Museum</div><div class="m">10am–1pm · <a href="https://www.google.com/maps/search/?api=1&amp;query=Great%20Russell%20St%2C%20London%20WC1B%203DG">📍 Great Russell St, London WC1B 3DG</a></div></div>
+<div class="de"><div class="h">Hotel check-in</div><div class="m">3pm–3:30pm · <a href="https://www.google.com/maps/search/?api=1&amp;query=199-206%20High%20Holborn%2C%20London">📍 199-206 High Holborn, London</a></div></div>
+<div class="de"><div class="h">Dinner at Dishoom</div><div class="m">7:30pm–9:15pm · <a href="https://www.google.com/maps/search/?api=1&amp;query=Dishoom%20Covent%20Garden%2C%2012%20Upper%20St%20Martin%27s%20Ln%2C%20London">📍 Dishoom Covent Garden, 12 Upper St Martin&#x27;s Ln, London</a></div></div>
+<h2>Saturday, December 5</h2>
+<div class="de"><div class="h">Tower of London</div><div class="m">9:30am–12pm · <a href="https://www.google.com/maps/search/?api=1&amp;query=Tower%20of%20London">📍 Tower of London</a> · <a href="https://drive.google.com/file/d/tower">📎 Tower tickets.pdf</a></div></div>
+<div class="de"><div class="h">Borough Market lunch</div><div class="m">12:30pm–2pm · <a href="https://www.google.com/maps/search/?api=1&amp;query=Borough%20Market%2C%20London%20SE1%209AL">📍 Borough Market, London SE1 9AL</a></div></div>
+<div class="de"><div class="h">Call with Mom</div><div class="m">1pm–1:30pm</div></div>
+<div class="de"><div class="h">Hamilton — Victoria Palace Theatre</div><div class="m">7:30pm–10:15pm · <a href="https://www.google.com/maps/search/?api=1&amp;query=Victoria%20Palace%20Theatre%2C%20Victoria%20St%2C%20London">📍 Victoria Palace Theatre, Victoria St, London</a> · <a href="https://drive.google.com/file/d/hamilton">📎 Theatre tickets.pdf</a></div></div>
+<h2>Sunday, December 6</h2>
+<div class="de"><div class="h">Hôtel des Grands Boulevards</div><div class="m">3pm–11am (+2) · 44h · <a href="https://www.google.com/maps/search/?api=1&amp;query=17%20Bd%20Poissonni%C3%A8re%2C%2075002%20Paris">📍 17 Bd Poissonnière, 75002 Paris</a></div></div>
+<div class="de"><div class="h">Eurostar 9014 London → Paris</div><div class="m">9:01am GMT → 12:20pm CET · 2h 19m · <a href="https://www.google.com/maps/search/?api=1&amp;query=St%20Pancras%20International%2C%20London">📍 St Pancras International, London</a> · <a href="https://drive.google.com/file/d/eurostar">📎 Eurostar e-ticket.pdf</a></div></div>
+<div class="de"><div class="h">Louvre (timed entry)</div><div class="m">2:30pm–5:30pm · <a href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e%20du%20Louvre%2C%20Paris">📍 Musée du Louvre, Paris</a> · <a href="https://drive.google.com/file/d/louvre">📎 Louvre tickets.pdf</a></div></div>
+<div class="de"><div class="h">Dinner — Le Comptoir</div><div class="m">8pm–10pm · <a href="https://www.google.com/maps/search/?api=1&amp;query=9%20Carrefour%20de%20l%27Od%C3%A9on%2C%2075006%20Paris">📍 9 Carrefour de l&#x27;Odéon, 75006 Paris</a></div></div>
+<h2>Monday, December 7</h2>
+<div class="de"><div class="h">Musée d&#x27;Orsay</div><div class="m">9:30am–12pm · <a href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e%20d%27Orsay%2C%20Paris">📍 Musée d&#x27;Orsay, Paris</a></div></div>
+<div class="de"><div class="h">Seine river cruise</div><div class="m">4pm–5pm · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bateaux%20Mouches%2C%20Port%20de%20la%20Conf%C3%A9rence%2C%20Paris">📍 Bateaux Mouches, Port de la Conférence, Paris</a></div></div>
+<div class="de"><div class="h">Bistrot Paul Bert</div><div class="m">7:30pm–9:30pm · <a href="https://www.google.com/maps/search/?api=1&amp;query=18%20Rue%20Paul%20Bert%2C%2075011%20Paris">📍 18 Rue Paul Bert, 75011 Paris</a></div></div>
+<h2>Tuesday, December 8</h2>
+<div class="de"><div class="h">Taxi to CDG</div><div class="m">11:30am–12:30pm</div></div>
+<div class="de"><div class="h">AF 006 CDG → JFK</div><div class="m">3:50pm CET → 6:25pm EST · 8h 35m · <a href="https://www.google.com/maps/search/?api=1&amp;query=Paris%20Charles%20de%20Gaulle%20Airport%2C%20Terminal%202E">📍 Paris Charles de Gaulle Airport, Terminal 2E</a> · <a href="https://drive.google.com/file/d/af006">📎 Boarding pass.pdf</a></div></div>
+<div class="de"><div class="h">Car home</div><div class="m">7:30pm–8:30pm</div></div>
+</section>
+</body></html>
