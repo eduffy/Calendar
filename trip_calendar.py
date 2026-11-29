@@ -167,7 +167,7 @@ def load_google(calendar: str, credentials: str, token: str,
     cal_color = cal.get("backgroundColor") or DEFAULT_COLOR
 
     params = dict(calendarId=cal["id"], singleEvents=True, orderBy="startTime",
-                  maxResults=2500, supportsAttachments=True)
+                  maxResults=2500) #, supportsAttachments=True)
     if start:
         params["timeMin"] = datetime.combine(start - timedelta(days=1), time(), timezone.utc).isoformat()
     if end:
